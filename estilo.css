@@ -1,0 +1,224 @@
+:root {
+    --rosado-claro: #fff0f6;
+    --rosado-medio: #f7c6d9;
+    --rosado-principal: #d96c9d;
+    --blanco: #ffffff;
+    --negro: #1f1f1f;
+    --gris: #666666;
+    --borde: #e5b4c8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--rosado-claro);
+    color: var(--negro);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.encabezado-principal {
+    background-color: var(--rosado-principal);
+    color: var(--blanco);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.encabezado-principal h1 {
+    margin-bottom: 8px;
+}
+
+.contenido-principal {
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.seccion-registro-gasto,
+.seccion-resumen-gastos,
+.seccion-categorias,
+.seccion-lista-gastos {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    margin-bottom: 24px;
+    padding: 24px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.formulario-gasto {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 16px;
+    padding: 10px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--rosado-principal);
+    outline: 2px solid var(--rosado-medio);
+}
+
+.formulario-gasto button {
+    align-self: flex-start;
+    background-color: var(--rosado-principal);
+    border: none;
+    border-radius: 6px;
+    color: var(--blanco);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 10px 20px;
+}
+
+.formulario-gasto button:hover {
+    background-color: var(--negro);
+}
+
+.mensaje-formulario {
+    min-height: 24px;
+    font-weight: bold;
+}
+
+.contenedor-resumen {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.tarjeta-resumen {
+    background-color: var(--rosado-claro);
+    border: 1px solid var(--rosado-medio);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.tarjeta-resumen h3 {
+    margin-bottom: 10px;
+}
+
+.tarjeta-resumen p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.resumen-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fila-categoria {
+    background-color: var(--rosado-claro);
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+}
+
+.lista-gastos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    list-style: none;
+}
+
+.item-gasto {
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px;
+}
+
+.informacion-gasto,
+.acciones-gasto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detalles-gasto {
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.acciones-gasto {
+    align-items: flex-end;
+}
+
+.monto-gasto {
+    font-weight: bold;
+}
+
+.boton-eliminar {
+    background-color: var(--negro);
+    border: none;
+    border-radius: 5px;
+    color: var(--blanco);
+    cursor: pointer;
+    padding: 7px 12px;
+}
+
+.boton-eliminar:hover {
+    background-color: var(--rosado-principal);
+}
+
+.sin-gastos {
+    color: var(--gris);
+    padding: 10px 0;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .contenedor-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .item-gasto {
+        flex-direction: column;
+    }
+
+    .acciones-gasto {
+        align-items: flex-start;
+    }
+
+    .formulario-gasto button {
+        width: 100%;
+    }
+}
+
+.campo input[type="number"] {
+    appearance: textfield;
+}
+
+.campo input[type="number"]::-webkit-inner-spin-button,
+.campo input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
